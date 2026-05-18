@@ -1,0 +1,31 @@
+{
+  "name": "ontarget-api",
+  "version": "1.0.0",
+  "description": "OnTarget Payment Gateway API",
+  "main": "src/index.js",
+  "scripts": {
+    "build:api": "node -e \"console.log('No build step required for ontarget-api')\"",
+    "start": "node src/index.js",
+    "start:api": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "axios": "^1.6.0",
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
