@@ -10,7 +10,32 @@ const adminAuth = require('../middleware/adminAuth');
 const { hashPassword } = require('../lib/password');
 
 function getApiBaseUrl() {
-  return (process.env.API_BASE_URL || 'https://api.ontarget-egy.com').replace(/\/$/, '');
+  return (process.env.API_BASE_URL || 'https://api.ontarget-egy.com/v1').replace(/\/$/, '');
+}
+
+function normalizePath(path) {
+  return path.startsWith('/') ? path : `/${path}`;
+}
+
+function stripBasePath(baseUrl, path) {
+  const normalizedPath = normalizePath(path);
+
+  try {
+    const pathname = new URL(baseUrl).pathname.replace(/\/$/, '');
+
+    if (!pathname || pathname === '/') return normalizedPath;
+    if (normalizedPath === pathname) return '/';
+    if (normalizedPath.startsWith(`${pathname}/`)) return normalizedPath.slice(pathname.length) || '/';
+  } catch (_error) {
+    return normalizedPath;
+  }
+
+  return normalizedPath;
+}
+
+function buildApiUrl(path) {
+  const baseUrl = getApiBaseUrl();
+  return `${baseUrl}${stripBasePath(baseUrl, path)}`;
 }
 
 function pick(...values) {
@@ -130,8 +155,8 @@ router.post('/merchant/create', async (req, res) => {
       secret_key:    secretKey,       // for webhook signature verification
       apiKey,
       secretKey,
-      login_url:     `${getApiBaseUrl()}/v1/auth/merchant/login`,
-      loginUrl:      `${getApiBaseUrl()}/v1/auth/merchant/login`,
+      login_url:     buildApiUrl('/auth/merchant/login'),
+      loginUrl:      buildApiUrl('/auth/merchant/login'),
       webhook_signature_header: 'X-Signature',
       webhookSignatureHeader: 'X-Signature',
       webhook_event_header: 'X-OnTarget-Event',
